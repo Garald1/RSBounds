@@ -3,6 +3,9 @@ import RSBounds.BacklundCountMultiplicity
 import RSBounds.BacklundCountPole
 import RSBounds.BacklundGammaPhaseBase
 
+-- Mathlib 4.36 elaboration needs a larger heartbeat budget.
+set_option maxHeartbeats 4000000
+
 /-!
 # Exact Riemann--von Mangoldt identity at ordinate-free heights
 
@@ -70,11 +73,11 @@ private theorem continuous_pole_vertical :
     Continuous (fun t : ℝ => poleKernel ((5 / 4 : ℂ) + t * I)) := by
   unfold poleKernel
   apply Continuous.add
-  · apply continuous_const.div (by fun_prop)
+  · apply continuous_const.div (by continuity)
     intro t h
     have hh := congrArg Complex.re h
     norm_num at hh
-  · apply continuous_const.div (by fun_prop)
+  · apply continuous_const.div (by continuity)
     intro t h
     have hh := congrArg Complex.re h
     norm_num at hh
@@ -83,12 +86,12 @@ private theorem continuous_pole_horizontal {T : ℝ} (hT : 0 < T) :
     Continuous (fun σ : ℝ => poleKernel ((σ : ℂ) + T * I)) := by
   unfold poleKernel
   apply Continuous.add
-  · apply continuous_const.div (by fun_prop)
+  · apply continuous_const.div (by continuity)
     intro σ h
     have hh := congrArg Complex.im h
     simp at hh
     linarith
-  · apply continuous_const.div (by fun_prop)
+  · apply continuous_const.div (by continuity)
     intro σ h
     have hh := congrArg Complex.im h
     simp at hh
@@ -110,7 +113,7 @@ theorem xiArcVar_eq_pi_add_theta_add_zetaArgVar {T : ℝ}
     apply (BacklundGammaPhase.continuousOn_digamma_horizontal T).mono
     intro σ hσ
     rw [uIcc_of_le (by norm_num : (1 / 2 : ℝ) ≤ 5 / 4)] at hσ
-    exact lt_of_lt_of_le (by norm_num) hσ.1
+    exact lt_of_lt_of_le (by norm_num : (0 : ℝ) < 1 / 2) hσ.1
   have hzh := (Complex.continuous_im.comp (continuous_zeta_horizontal hT hg)).intervalIntegrable (μ := volume)
     (1 / 2 : ℝ) (5 / 4)
   dsimp only [Function.comp_def] at hpv hgv hzv hph hzh

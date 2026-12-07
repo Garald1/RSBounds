@@ -6,6 +6,9 @@ Adapted for the upper-half rectangle and anchor 5/4.
 import RSBounds.BacklundCountDefinitions
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv
 
+-- Mathlib 4.36 elaboration needs a larger heartbeat budget for these proofs.
+set_option maxHeartbeats 4000000
+
 /-!
 # The elementary pole-factor contribution to Backlund's identity
 
@@ -37,7 +40,10 @@ theorem integral_re_inv_vertical {b : ℝ} (hb : 0 < b) (T : ℝ) :
     apply hh.congr_deriv
     field_simp <;> ring
   have hc : Continuous (fun t : ℝ => b / (b ^ 2 + t ^ 2)) :=
-    continuous_const.div (by fun_prop) (fun _ => by positivity)
+    continuous_const.div (continuous_const.add (continuous_id.pow 2))
+      (fun t => by
+        have hpos : 0 < b ^ 2 + t ^ 2 := by nlinarith [sq_nonneg b, sq_nonneg t]
+        exact ne_of_gt hpos)
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hd (hc.intervalIntegrable _ _)]
   simp
 
@@ -84,9 +90,16 @@ theorem integral_im_pole_horizontal {T : ℝ} (hT : 0 < T) (a : ℝ) :
   have hc : Continuous (fun σ : ℝ => -(T / (σ ^ 2 + T ^ 2)) -
       T / ((σ - 1) ^ 2 + T ^ 2)) := by
     have c1 : Continuous (fun σ : ℝ => T / (σ ^ 2 + T ^ 2)) :=
-      continuous_const.div (by fun_prop) (fun _ => by positivity)
+      continuous_const.div ((continuous_id.pow 2).add continuous_const)
+        (fun σ => by
+          have hpos : 0 < σ ^ 2 + T ^ 2 := by nlinarith [sq_nonneg σ, sq_nonneg T]
+          exact ne_of_gt hpos)
     have c2 : Continuous (fun σ : ℝ => T / ((σ - 1) ^ 2 + T ^ 2)) :=
-      continuous_const.div (by fun_prop) (fun _ => by positivity)
+      continuous_const.div (((continuous_id.sub continuous_const).pow 2).add continuous_const)
+        (fun σ => by
+          have hpos : 0 < (σ - 1) ^ 2 + T ^ 2 := by
+            nlinarith [sq_nonneg (σ - 1), sq_nonneg T]
+          exact ne_of_gt hpos)
     exact c1.neg.sub c2
   rw [intervalIntegral.integral_eq_sub_of_hasDerivAt hd (hc.intervalIntegrable _ _)]
   rw [show ((1 : ℝ) / 2 - 1) / T = -((1 / 2) / T) by ring, Real.arctan_neg]

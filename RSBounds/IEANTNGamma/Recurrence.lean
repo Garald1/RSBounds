@@ -73,7 +73,9 @@ theorem tendsto_inv_natCast_add (s : ℂ) :
     (Filter.tendsto_atTop_add_const_right _ (-‖s‖) tendsto_natCast_atTop_atTop)
   have h := norm_sub_norm_le ((k : ℂ)) (-s)
   simp only [norm_neg, sub_neg_eq_add] at h
-  simpa using h
+  rw [Complex.normSq_eq_norm_sq, Real.sqrt_sq (norm_nonneg _)]
+  norm_num [Complex.norm_real] at h ⊢
+  exact h
 
 /-- **Stage 2b, the recurrence**: `G(s+1) = G(s) + 1/s`.
 

@@ -56,7 +56,8 @@ theorem tendsto_mul_arctan_quotient {a τ : ℝ} (ha : 0 < a) (hτ : 0 < τ) :
     constructor
     · exact tendsto_const_nhds.div_atTop
         (tendsto_atTop_add_const_right _ a tendsto_natCast_atTop_atTop)
-    · exact Filter.Eventually.of_forall (fun N ↦ div_pos hτ (by positivity))
+    · exact Filter.Eventually.of_forall (fun N ↦ div_pos hτ
+        (add_pos_of_nonneg_of_pos (Nat.cast_nonneg N) ha))
   have hs : Tendsto (fun u : ℝ ↦ Real.arctan u / u) (𝓝[>] (0 : ℝ)) (𝓝 1) := by
     have hh := (Real.hasDerivAt_arctan 0).tendsto_slope.mono_left
       (nhdsGT_le_nhdsNE (0 : ℝ))

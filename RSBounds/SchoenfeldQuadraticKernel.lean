@@ -10,6 +10,8 @@ import RSBounds.PolynomialPrimeSum
 import TernaryGoldbach.Explicit.ZetaExplicit
 import Mathlib.NumberTheory.Harmonic.ZetaAsymp
 
+set_option maxHeartbeats 4000000
+
 /-!
 # Consolidated quadratic smoothing kernel and actual explicit formula
 

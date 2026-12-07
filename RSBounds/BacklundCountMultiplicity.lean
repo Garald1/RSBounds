@@ -52,7 +52,7 @@ theorem analyticOrderAt_xi_eq_zeta {ρ : ℂ} (hρ : xiF ρ = 0) :
   have hρ1 : ρ ≠ 1 := by intro h; simp [h] at hre
   have hloc : xiF =ᶠ[𝓝 ρ] fun s => (s * Gammaℝ s * (s - 1)) * riemannZeta s := by
     have hu : {s : ℂ | 0 < s.re ∧ s ≠ 1} ∈ 𝓝 ρ :=
-      ((isOpen_lt continuous_const Complex.continuous_re).inter isOpen_ne).mem_nhds ⟨hre.1, hρ1⟩
+      ((isOpen_lt (f := fun _ : ℂ => (0 : ℝ)) (g := Complex.re) continuous_const Complex.continuous_re).inter isOpen_ne).mem_nhds ⟨hre.1, hρ1⟩
     filter_upwards [hu] with s hs
     rw [xiF_eq hs.1 hs.2, zetaF_of_ne hs.2]
     ring

@@ -7,6 +7,8 @@ import TernaryGoldbach.Explicit.ZetaExplicit
 import TernaryGoldbach.Explicit.ExplicitFormula
 import Mathlib.NumberTheory.Harmonic.ZetaAsymp
 
+set_option maxHeartbeats 4000000
+
 /-!
 # The sextic explicit formula with an explicit left remainder
 
@@ -59,11 +61,9 @@ theorem differentiableAt_numerator {s : ℂ} (hs : -1 < s.re) :
   have h5 : s + 5 ≠ 0 := by simpa using hn 5 (by omega)
   have h6 : s + 6 ≠ 0 := by simpa using hn 6 (by omega)
   unfold numerator
-  exact (differentiableAt_const _).div
-    ((((((differentiableAt_id.add_const 1).mul (differentiableAt_id.add_const 2)).mul
-      (differentiableAt_id.add_const 3)).mul (differentiableAt_id.add_const 4)).mul
-      (differentiableAt_id.add_const 5)).mul (differentiableAt_id.add_const 6))
-    (mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero h1 h2) h3) h4) h5) h6)
+  apply DifferentiableAt.div (differentiableAt_const (1 : ℂ))
+  · fun_prop
+  · exact mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero h1 h2) h3) h4) h5) h6
 
 private theorem norm_kernel_le {s : ℂ} {d : ℝ} (hd : 0 < d)
     (h0 : d ≤ ‖s‖) (h1 : d ≤ ‖s + 1‖) (h2 : d ≤ ‖s + 2‖)

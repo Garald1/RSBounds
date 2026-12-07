@@ -6,6 +6,9 @@ import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Analysis.Real.Pi.Bounds
 
+-- Mathlib 4.36 elaboration needs a larger heartbeat budget for these proofs.
+set_option maxHeartbeats 4000000
+
 /-!
 # The logarithm branch at Rosser's anchor
 

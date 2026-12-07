@@ -17,6 +17,9 @@ import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
 import Mathlib.Analysis.SpecialFunctions.Gamma.Digamma
 import Mathlib.NumberTheory.Harmonic.ZetaAsymp
 
+-- Mathlib 4.36 elaboration needs a larger heartbeat budget for these proofs.
+set_option maxHeartbeats 4000000
+
 noncomputable section
 open Complex Real
 open scoped Topology
@@ -172,15 +175,22 @@ theorem im_logDeriv_zeta_decomp {σ T : ℝ} (hT : T ≠ 0)
   have hmul := logDeriv_mul (f := fun z : ℂ => (Real.pi : ℂ) ^ (-z / 2))
       (g := fun z : ℂ => Complex.Gamma (z / 2))
       s hP_ne hG_ne hP_diff hG_diff
-  change logDeriv (fun z => completedRiemannZeta z /
-    ((Real.pi : ℂ) ^ (-z / 2) * Complex.Gamma (z / 2))) s = _ at hdiv
-  change logDeriv (fun z => (Real.pi : ℂ) ^ (-z / 2) *
-    Complex.Gamma (z / 2)) s = _ at hmul
+  have hdiv' : logDeriv (fun z => completedRiemannZeta z /
+      ((Real.pi : ℂ) ^ (-z / 2) * Complex.Gamma (z / 2))) s =
+      logDeriv completedRiemannZeta s -
+        logDeriv (fun z => (Real.pi : ℂ) ^ (-z / 2) * Complex.Gamma (z / 2)) s := by
+    convert hdiv using 2 <;> rfl
+  have hmul' : logDeriv (fun z => (Real.pi : ℂ) ^ (-z / 2) *
+      Complex.Gamma (z / 2)) s =
+      logDeriv (fun z => (Real.pi : ℂ) ^ (-z / 2)) s +
+        logDeriv (fun z => Complex.Gamma (z / 2)) s := by
+    convert hmul using 2 <;> rfl
   have hkey : logDeriv riemannZeta s
       = logDeriv completedRiemannZeta s
         - (logDeriv (fun z : ℂ => (Real.pi : ℂ) ^ (-z / 2)) s
             + logDeriv (fun z : ℂ => Complex.Gamma (z / 2)) s) := by
-    rw [hlog_eq, hdiv, hmul]
+    rw [hlog_eq, hdiv']
+    exact congrArg (fun x => logDeriv completedRiemannZeta s - x) hmul'
   rw [hkey, Complex.sub_im, Complex.add_im, im_logDeriv_pi_cpow_neg_half s]
   ring
 

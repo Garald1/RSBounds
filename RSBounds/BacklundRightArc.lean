@@ -126,8 +126,17 @@ lemma convexOn_arcFunction : ConvexOn ℝ (Icc 0 (Real.pi / 2)) arcFunction := b
   have hsz := arc_sigma_gt_one hz
   have hsmix : 1 < a * (5 / 4 + (33 / 25) * Real.cos x) +
       b * (5 / 4 + (33 / 25) * Real.cos y) := by
-    have hh := (convex_Ioi (1 : ℝ)) hsx hsy ha hb hab
-    simpa only [smul_eq_mul, Set.mem_Ioi] using hh
+    rcases lt_or_eq_of_le ha with hapos | ha0
+    · have hlt : a * 1 < a * (5 / 4 + (33 / 25) * Real.cos x) :=
+        mul_lt_mul_of_pos_left hsx hapos
+      have hle : b * 1 ≤ b * (5 / 4 + (33 / 25) * Real.cos y) :=
+        mul_le_mul_of_nonneg_left hsy.le hb
+      have hlt' : a < a * (5 / 4 + (33 / 25) * Real.cos x) := by simpa using hlt
+      have hle' : b ≤ b * (5 / 4 + (33 / 25) * Real.cos y) := by simpa using hle
+      nlinarith only [hlt', hle', hab]
+    · subst a
+      have hb1 : b = 1 := by linarith
+      simpa [hb1] using hsy
   have hsm : a * (5 / 4 + (33 / 25) * Real.cos x) +
       b * (5 / 4 + (33 / 25) * Real.cos y) ≤
       5 / 4 + (33 / 25) * Real.cos (a • x + b • y) := by
@@ -135,7 +144,7 @@ lemma convexOn_arcFunction : ConvexOn ℝ (Icc 0 (Real.pi / 2)) arcFunction := b
     nlinarith
   have ha1 := antitoneOn_logZeta hsmix hsz hsm
   have ha2 := convexOn_logZeta.2 hsx hsy ha hb hab
-  simpa only [arcFunction, smul_eq_mul] using ha1.trans ha2
+  exact ha1.trans ha2
 
 lemma continuousOn_arcFunction : ContinuousOn arcFunction (Icc 0 (Real.pi / 2)) :=
   continuousOn_logZeta.comp (by fun_prop) (fun _ hx => arc_sigma_gt_one hx)

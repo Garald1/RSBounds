@@ -69,7 +69,7 @@ theorem norm_le_one {f : ℂ → ℂ} {a : ℝ} (ha : 1 ≤ a)
     have hgexp : Differentiable ℂ (fun w : ℂ => Complex.exp ((ε : ℂ) * w ^ 2)) :=
       ((differentiable_id.pow 2).const_mul _).cexp
     simpa only [smul_eq_mul] using (hgexp.diffContOnCl.smul hd).mono
-      (fun w hw => ⟨hw.1, hw.2.1⟩)
+      (fun w hw => by rw [Complex.mem_reProdIm] at hw ⊢; exact ⟨hw.1, hw.2.1⟩)
   have hweight (w : ℂ) (hw0 : 0 ≤ w.re) (hw1 : w.re ≤ 1) (hwa : a ≤ w.im) :
       Real.exp (ε * (w.re ^ 2 - w.im ^ 2)) ≤ 1 := by
     apply Real.exp_le_one_iff.mpr

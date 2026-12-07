@@ -880,8 +880,9 @@ lemma ZetaBnd_aux1p (N : ℕ) (Npos : 1 ≤ N) {σ : ℝ} (hσ : σ ∈ Ioc 0 2)
   linarith [hσ.2]
 
 lemma isOpen_aux : IsOpen {z : ℂ | z ≠ 1 ∧ 0 < z.re} := by
-  refine IsOpen.inter isOpen_ne ?_
-  exact isOpen_lt (g := fun (z : ℂ) ↦ z.re) (by continuity) (by continuity)
+  exact (isOpen_ne (x := (1 : ℂ))).inter
+    (isOpen_lt (f := fun _ : ℂ => (0 : ℝ)) (g := fun (z : ℂ) ↦ z.re)
+      continuous_const Complex.continuous_re)
 
 open MeasureTheory in
 lemma integrable_log_over_pow {r : ℝ} (rneg : r < 0) {N : ℕ} (Npos : 0 < N) :

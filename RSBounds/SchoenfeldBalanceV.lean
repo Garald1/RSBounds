@@ -1,5 +1,8 @@
 import RSBounds.SchoenfeldBalanceAlgebra
 
+-- Mathlib 4.36 elaboration needs a larger heartbeat budget.
+set_option maxHeartbeats 4000000
+
 /-!
 # Theorem 11 parameter balance: the split parameter `v`
 
@@ -168,22 +171,31 @@ theorem continuousOn_k {d X : ℝ} (hX : 0 < X) (hd : 0 ≤ d) :
   set S := {v : ℝ | 0 < v ∧ 1 < 2 * v ^ 2}
   have hG0 : Continuous (G0 d X) := by
     unfold G0
-    fun_prop
+    continuity
   have hG1 : ContinuousOn (G1 d X) S := by
     unfold G1
-    refine ContinuousOn.mul (ContinuousOn.div (by fun_prop) (by fun_prop) ?_) (by fun_prop)
-    intro v hv
-    exact (sub_pos.mpr hv.2).ne'
+    have hdiv : ContinuousOn (fun v : ℝ => v ^ 2 / (2 * v ^ 2 - 1)) S := by
+      refine ContinuousOn.div (f := fun v : ℝ => v ^ 2)
+        (g := fun v : ℝ => 2 * v ^ 2 - 1) ?_ ?_ ?_
+      · exact (continuous_id.pow 2).continuousOn
+      · exact ((continuous_const.mul (continuous_id.pow 2)).sub continuous_const).continuousOn
+      · intro v hv
+        exact (sub_pos.mpr hv.2).ne'
+    exact hdiv.mul (continuous_id.add continuous_const).continuousOn
   have hH : ContinuousOn (H d X) S := by
     unfold H
     refine ContinuousOn.div (hG0.pow 3).continuousOn hG1 ?_
     intro v hv
     exact (G1_pos hX hd hv.1 hv.2).ne'
   have hY : ContinuousOn (fun v : ℝ => X * (1 - v) ^ 2 / v) S := by
-    refine ContinuousOn.div (by fun_prop) (by fun_prop) ?_
-    intro v hv
-    exact hv.1.ne'
-  have he : Continuous fun v : ℝ => Real.exp (-(2 * X * (1 - v))) := by fun_prop
+    refine ContinuousOn.div (f := fun v : ℝ => X * (1 - v) ^ 2)
+      (g := fun v : ℝ => v) ?_ ?_ ?_
+    · exact (continuous_const.mul ((continuous_const.sub continuous_id).pow 2)).continuousOn
+    · exact continuous_id.continuousOn
+    · intro v hv
+      exact hv.1.ne'
+  have he : Continuous fun v : ℝ => Real.exp (-(2 * X * (1 - v))) := by
+    exact Real.continuous_exp.comp (by continuity)
   exact ((continuousOn_const.mul hH.sqrt).mul he.continuousOn).mul hY.neg.rexp
 
 theorem vj0_le_vj1 {X : ℝ} (hX : 0 < X) : vj 0 X ≤ vj 1 X := by

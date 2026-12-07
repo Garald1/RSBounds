@@ -1,0 +1,25 @@
+# Example harness: adjust the absolute paths for your machine.
+name = "RSBoundsPort"
+packagesDir = "/home/karl/github.com/fuck-tencent/goldback-vinogradov/lean/.lake/packages"
+defaultTargets = ["RSBoundsPort"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[require]]
+name = "TernaryGoldbach"
+path = "/home/karl/github.com/fuck-tencent/goldback-vinogradov/lean/Migrated/calr3/ternary-goldbach"
+
+[[require]]
+name = "GRH"
+path = "/home/karl/github.com/fuck-tencent/goldback-vinogradov/lean/Migrated/lsernau/grh-lean/grh_show_term"
+
+[[require]]
+name = "RSBounds"
+path = "/mnt/ramdisk/rsbounds-port"
+
+[[lean_lib]]
+name = "RSBoundsPort"
+globs = ["RSBoundsPort", "GRHDischarge", "CoprimeDischarge"]

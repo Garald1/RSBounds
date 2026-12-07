@@ -130,7 +130,7 @@ theorem paired_jensen_lower {f : ℂ → ℂ} {R : ℝ} (hR : 3 / 4 < R)
     simpa only [mem_closedBall, dist_eq_norm'] using hu
   have hj : (∑ᶠ u, w u) = circleAverage (fun z => Real.log ‖f z‖) c R - Real.log ‖f c‖ := by
     have hfa : AnalyticOnNhd ℂ f (closedBall c |R|) := by simpa [abs_of_pos hR0] using hf
-    have h := hfa.circleAverage_log_norm hR0.ne' hfc
+    have h := hfa.circleAverage_log_norm hfc
     rw [abs_of_pos hR0] at h
     simpa only [w, D] using (eq_sub_iff_add_eq.mpr h.symm)
   have hnrm (x : ℝ) (hx : x < 5 / 4) : ‖c - (x : ℂ)‖ = 5 / 4 - x := by
@@ -241,7 +241,7 @@ theorem paired_jensen_with_unpaired_lower {f : ℂ → ℂ} {R : ℝ} (hR : 3 / 
     simpa only [mem_closedBall, dist_eq_norm'] using hu
   have hj : (∑ᶠ u, w u) = circleAverage (fun z => Real.log ‖f z‖) c R - Real.log ‖f c‖ := by
     have hfa : AnalyticOnNhd ℂ f (closedBall c |R|) := by simpa [abs_of_pos hR0] using hf
-    have h := hfa.circleAverage_log_norm hR0.ne' hfc
+    have h := hfa.circleAverage_log_norm hfc
     rw [abs_of_pos hR0] at h
     simpa only [w, D] using (eq_sub_iff_add_eq.mpr h.symm)
   have hnrm (x : ℝ) (hx : x < 5 / 4) : ‖c - (x : ℂ)‖ = 5 / 4 - x := by
