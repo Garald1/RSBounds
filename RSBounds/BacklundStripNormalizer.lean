@@ -41,9 +41,10 @@ theorem arctan_cubic_lower {x : ℝ} (hx : 0 ≤ x) :
     x - x ^ 3 / 3 ≤ Real.arctan x := by
   have hf : Continuous (fun u : ℝ => 1 - u ^ 2) := by fun_prop
   have hg : Continuous (fun u : ℝ => 1 / (1 + u ^ 2)) := by
-    apply Continuous.div continuous_const (by fun_prop)
+    apply Continuous.div continuous_const (continuous_const.add (continuous_id.pow 2))
     intro u
-    positivity
+    have hpos : 0 < 1 + u ^ 2 := by nlinarith [sq_nonneg u]
+    exact ne_of_gt hpos
   have hi := intervalIntegral.integral_mono_on (μ := volume) hx
     (hf.intervalIntegrable 0 x) (hg.intervalIntegrable 0 x)
     (fun u _ => by

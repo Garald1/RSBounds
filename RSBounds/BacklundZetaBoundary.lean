@@ -8,6 +8,9 @@ import Mathlib.NumberTheory.LSeries.RiemannZeta
 import TernaryGoldbach.Prelim.RamareHarm
 import RSBounds.SmallTotientProduct
 
+-- Mathlib 4.36 elaboration needs a larger heartbeat budget for these proofs.
+set_option maxHeartbeats 4000000
+
 /-!
 # The Euler--Maclaurin remainder used in Backlund's right-edge bound
 

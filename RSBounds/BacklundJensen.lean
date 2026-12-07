@@ -38,7 +38,7 @@ theorem zeroCount_mul_log_le_circleAverage {c : ℂ} {r R : ℝ} {f : ℂ → �
       circleAverage (fun z => Real.log ‖f z‖) c R - Real.log ‖f c‖ := by
   have hR : 0 < R := hr.trans hrR
   have hfa : AnalyticOnNhd ℂ f (closedBall c |R|) := by simpa [abs_of_pos hR] using hf
-  have hJ := hfa.circleAverage_log_norm hR.ne' hfc
+  have hJ := hfa.circleAverage_log_norm hfc
   rw [abs_of_pos hR] at hJ
   rw [hJ, add_sub_cancel_right, zeroCount, finsum_mul]
   refine finsum_le_finsum ?_ ?_ fun u => ?_

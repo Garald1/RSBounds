@@ -25,7 +25,8 @@ theorem hasSum_digamma_series {z : ℂ} (hz : 0 < z.re) :
       (Complex.digamma z + (Real.eulerMascheroniConstant : ℂ) + 1 / z) := by
   have hz' : 0 < (z + 1).re := by simp; linarith
   have hne := GammaSolution.ne_neg_natCast_of_mem hz
-  have hne' := GammaSolution.ne_neg_natCast_of_mem hz'
+  have hne' := GammaSolution.ne_neg_natCast_of_mem
+    (GammaSolution.mem_rightHalfPlane_iff.mpr hz')
   have hs := (GammaSolution.summable_gaussTerm hne').hasSum
   have he : (∑' k, GammaSolution.gaussTerm (z + 1) k) =
       Complex.digamma z + (Real.eulerMascheroniConstant : ℂ) + 1 / z := by

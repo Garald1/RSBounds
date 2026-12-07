@@ -66,8 +66,8 @@ theorem residueTheorem_finset {f : ℂ → ℂ} {z w : ℂ} (hre : z.re ≤ w.re
       simp [h]
     have hSclosed : IsClosed (S : Set ℂ) := S.finite_toSet.isClosed
     have hRS : Rectangle z w \ (S : Set ℂ) ∈ 𝓝 p := by
-      apply Filter.inter_mem hp
-      exact hSclosed.isOpen_compl.mem_nhds (by simpa using hpS)
+      rw [Set.diff_eq]
+      exact Filter.inter_mem hp (hSclosed.isOpen_compl.mem_nhds (by simpa using hpS))
     obtain ⟨U, hU, hbdd⟩ := IsBigO_to_BddAbove (near p (Finset.mem_insert_self p S))
     have hV : U ∩ (Rectangle z w \ (S : Set ℂ)) ∈ 𝓝 p := Filter.inter_mem hU hRS
     have hf₁V : DifferentiableOn ℂ f₁ ((U ∩ (Rectangle z w \ (S : Set ℂ))) \ {p}) := by

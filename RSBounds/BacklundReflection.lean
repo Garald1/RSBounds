@@ -17,6 +17,9 @@ import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
 import Mathlib.Analysis.SpecialFunctions.Gamma.Digamma
 import Mathlib.NumberTheory.Harmonic.ZetaAsymp
 
+-- Mathlib 4.36 elaboration needs a larger heartbeat budget for these proofs.
+set_option maxHeartbeats 100000000
+
 noncomputable section
 open Complex Real
 open scoped Topology

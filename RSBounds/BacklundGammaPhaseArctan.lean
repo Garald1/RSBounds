@@ -25,9 +25,11 @@ theorem integral_const_div_sq_add_sq {c : ℝ} (hc : 0 < c) (τ : ℝ) :
     have hden : (0:ℝ) < 1 + (t / c) ^ 2 := by positivity
     field_simp
   have hcont : ContinuousOn (fun t : ℝ => c / (c ^ 2 + t ^ 2)) (Set.uIcc 0 τ) := by
-    apply ContinuousOn.div continuousOn_const (by fun_prop)
+    apply ContinuousOn.div continuousOn_const
+      (continuousOn_const.add (continuousOn_id.pow 2))
     intro t _
-    positivity
+    have hpos : 0 < c ^ 2 + t ^ 2 := by nlinarith [sq_nonneg c, sq_nonneg t]
+    exact ne_of_gt hpos
   have := intervalIntegral.integral_eq_sub_of_hasDerivAt hderiv
     hcont.intervalIntegrable
   simpa using this
@@ -52,9 +54,10 @@ theorem phaseAt_add_one {a : ℝ} (ha : 0 < a) (τ : ℝ) :
     (Complex.continuous_re.comp (continuous_digamma_unscaled ha)).intervalIntegrable 0 τ
   have hj : IntervalIntegrable (fun t : ℝ ↦ a / (a ^ 2 + t ^ 2)) volume 0 τ := by
     apply Continuous.intervalIntegrable
-    apply Continuous.div continuous_const (by fun_prop)
+    apply Continuous.div continuous_const (continuous_const.add (continuous_id.pow 2))
     intro t
-    positivity
+    have hpos : 0 < a ^ 2 + t ^ 2 := by nlinarith [sq_nonneg a, sq_nonneg t]
+    exact ne_of_gt hpos
   unfold phaseAt
   simp_rw [he]
   rw [intervalIntegral.integral_add hi hj, integral_const_div_sq_add_sq ha τ]

@@ -1,6 +1,9 @@
 import RSBounds.PolynomialExplicitFormula
 import RSBounds.QuarticMellin
 
+-- Mathlib 4.36 elaboration needs a larger heartbeat budget for these proofs.
+set_option maxHeartbeats 4000000
+
 /-!
 # The quartic kernel in the fixed-strip explicit formula
 

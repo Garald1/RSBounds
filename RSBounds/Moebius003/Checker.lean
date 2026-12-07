@@ -8,6 +8,8 @@ import RSBounds.Moebius003.Step
 import RSBounds.Moebius003.Schoenfeld
 import RSBounds.Moebius003.CellsDefs
 
+set_option maxRecDepth 100000
+
 /-!
 # The checker for the cells of §4 of the note, and its soundness
 
@@ -302,7 +304,7 @@ theorem cellOk_sound (h : Inputs) {st : CState} (hst : StateOK st) {c : CellIn}
         have hb : (c.nu : ℝ) ≤ 0.017 := by
           have := (Rat.cast_le (K := ℝ)).mpr hνbar; push_cast at this; norm_num at this ⊢; linarith
         have hn0 : (0 : ℝ) ≤ n := by positivity
-        nlinarith
+        nlinarith only [this, hb, hn0]
     · intro n h1 h2
       simp only [nextState] at h2
       by_cases hn : n < c.Dlo
@@ -313,7 +315,7 @@ theorem cellOk_sound (h : Inputs) {st : CState} (hst : StateOK st) {c : CellIn}
         · have hb : (c.nu : ℝ) ≤ 0.014 := by
             have := (Rat.cast_le (K := ℝ)).mpr hc; push_cast at this; norm_num at this ⊢; linarith
           have hn0 : (0 : ℝ) ≤ n := by positivity
-          nlinarith
+          nlinarith only [this, hb, hn0]
     · intro n h1 h2
       simp only [nextState] at h2
       by_cases hn : n < c.Dlo

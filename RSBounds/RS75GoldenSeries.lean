@@ -104,7 +104,7 @@ lemma hasDerivAt_series {s : ℝ} (hs : 1 < s) (f : ℕ → ℝ) (j : ℕ)
   have h := (LSeries_hasDerivAt ha).real_of_complex
   rw [coeff_succ, Complex.neg_re, ← series_eq_re hs f (j + 1) hc] at h
   apply h.congr_of_eventuallyEq
-  filter_upwards [(isOpen_lt continuous_const continuous_id).mem_nhds hs] with t ht
+  filter_upwards [(isOpen_Ioi (a := (1 : ℝ))).mem_nhds hs] with t ht
   exact series_eq_re ht f j hc
 
 lemma antitoneOn_series (f : ℕ → ℝ) (j : ℕ) (hf : ∀ n, 0 ≤ f n)
@@ -168,8 +168,8 @@ lemma zeta_hasDerivAt {s : ℝ} (hs : 1 < s) :
     simp [coeff, one_eq_const]
   rw [he, complexSeries_eq hs (fun _ => 1) 1 one_abscissa, series_one_eq_moment] at h
   apply h.congr_of_eventuallyEq
-  filter_upwards [(isOpen_lt continuous_const Complex.continuous_re).mem_nhds
-    (show 1 < (s : ℂ).re by simpa using hs)] with z hz
+  filter_upwards [(isOpen_lt (f := fun _ : ℂ => (1 : ℝ)) (g := Complex.re)
+    continuous_const Complex.continuous_re).mem_nhds (by simpa using hs)] with z hz
   exact (LSeries_one_eq_riemannZeta hz).symm
 
 lemma logDerivative_eq_moments {s : ℝ} (hs : 1 < s) :
@@ -190,7 +190,7 @@ lemma hasDerivAt_logDerivative_moments {s : ℝ} (hs : 1 < s) :
   simp only [Pi.neg_apply] at h
   rw [hv] at h
   apply h.congr_of_eventuallyEq
-  filter_upwards [(isOpen_lt continuous_const continuous_id).mem_nhds hs] with t ht
+  filter_upwards [(isOpen_Ioi (a := (1 : ℝ))).mem_nhds hs] with t ht
   exact logDerivative_eq_moments ht
 
 lemma vonMangoldt_abscissa :
@@ -211,7 +211,7 @@ lemma hasDerivAt_logDerivative {s : ℝ} (hs : 1 < s) :
   have h := (hasDerivAt_series hs (fun n => Λ n) 0 vonMangoldt_abscissa).neg
   simp only [Nat.zero_add, neg_neg] at h
   apply h.congr_of_eventuallyEq
-  filter_upwards [(isOpen_lt continuous_const continuous_id).mem_nhds hs] with t ht
+  filter_upwards [(isOpen_Ioi (a := (1 : ℝ))).mem_nhds hs] with t ht
   exact logDerivative_eq_vonMangoldt ht
 
 lemma slope_eq_moments {s : ℝ} (hs : 1 < s) :
