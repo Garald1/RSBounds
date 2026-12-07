@@ -6,6 +6,9 @@ Authors: Harald Andrés Helfgott, Claude
 import RSBounds.Moebius003.ElMarraki
 import RSBounds.Moebius003.Misc
 
+-- Mathlib 4.36 elaboration needs a deeper recursion limit for the induction below.
+set_option maxRecDepth 100000
+
 /-!
 # Proposition 8 (steps 2–3) and Corollary 9 of the note, abstractly
 

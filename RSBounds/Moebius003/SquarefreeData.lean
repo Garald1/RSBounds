@@ -5,6 +5,9 @@ Authors: Harald Andrés Helfgott, Claude
 -/
 import RSBounds.Moebius003.Squarefree
 
+-- Mathlib 4.36 elaboration needs a deeper recursion limit for the block checks below.
+set_option maxRecDepth 100000
+
 /-!
 # Lemma 5(c) of the note, with the computation (q)
 
