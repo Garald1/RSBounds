@@ -85,14 +85,19 @@ theorem step_abstract (h : Inputs) {Dlo Dhi : ℕ} {ν η X I Lm : ℝ}
           rw [div_mul_eq_mul_div, mul_assoc]
           apply div_le_div_of_nonneg_right _ (by positivity)
           exact mul_le_mul_of_nonneg_left hd hν0
-        nlinarith
+        rw [e1]
+        nlinarith only [hNM', hM, e2, hCI]
       have hfac : 0 < 1 - 1 / Lm := by
         rw [sub_pos, div_lt_one hLm0]; exact hLm1
       have h3 : n * (X + (C0B + I) / Dlo + ν * δ / Lm ^ 2) ≤ ν * n * (1 - 1 / Lm) := by
         have : X + (C0B + I) / Dlo + ν * δ / Lm ^ 2 ≤ ν * (1 - 1 / Lm) := by
           have e : ν * (1 - 1 / Lm - δ / Lm ^ 2) = ν * (1 - 1 / Lm) - ν * δ / Lm ^ 2 := by ring
           linarith
-        nlinarith
+        calc
+          ↑n * (X + (C0B + I) / ↑Dlo + ν * δ / Lm ^ 2)
+              ≤ ↑n * (ν * (1 - 1 / Lm)) := by
+            exact mul_le_mul_of_nonneg_left this (by positivity)
+          _ = ν * ↑n * (1 - 1 / Lm) := by ring
       have := le_trans key h3
       exact le_of_mul_le_mul_right this hfac
   intro n h1 h2
@@ -112,7 +117,7 @@ theorem step_abstract (h : Inputs) {Dlo Dhi : ℕ} {ν η X I Lm : ℝ}
     rw [div_mul_eq_mul_div, mul_assoc]
     apply div_le_div_of_nonneg_right _ (by positivity)
     exact mul_le_mul_of_nonneg_left hd hν0
-  nlinarith
+  nlinarith only [hM, hNn, e1, e2, hCI, hη]
 
 /-- **Corollary 9**. -/
 theorem cell_m_bound (h : Inputs) {Dlo Dhi : ℕ} {η T Lp : ℝ}
@@ -177,7 +182,8 @@ theorem cell_m_bound (h : Inputs) {Dlo Dhi : ℕ} {η T Lp : ℝ}
     · apply le_max_of_le_right
       have : c / n ≤ c / Dhi := by
         rw [div_le_div_iff₀ hnpos hDhi]
-        nlinarith
+        have hnD : (↑n : ℝ) ≤ ↑Dhi := by exact_mod_cast le_of_lt h2
+        nlinarith only [hc, hnD]
       linarith
   have hSn' : S n / n ≤ (I0B + T + η * ((n : ℝ) - Dlo)) / n :=
     div_le_div_of_nonneg_right hSn hnpos.le
