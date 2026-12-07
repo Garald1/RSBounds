@@ -26,6 +26,9 @@ import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import Mathlib.Analysis.SumIntegralComparisons
 import Mathlib.Analysis.PSeries
 
+-- Mathlib 4.36 elaboration needs a larger heartbeat budget.
+set_option maxHeartbeats 4000000
+
 noncomputable section
 
 namespace TernaryGoldbach.RSBounds.BacklundZeta23
@@ -76,10 +79,11 @@ theorem integral_inv_add_eq_log_sub {w : ℂ} (hw : 0 < w.re) {m : ℝ} (hm : 0 
     ∫ x in m..(m + 1), ((x : ℂ) + w)⁻¹
       = Complex.log (((m + 1 : ℝ) : ℂ) + w) - Complex.log ((m : ℂ) + w) := by
   have hcont : ContinuousOn (fun x : ℝ => ((x : ℂ) + w)⁻¹) (uIcc m (m + 1)) := by
-    apply ContinuousOn.inv₀ (by fun_prop)
-    intro x hx
-    rw [uIcc_of_le (by linarith)] at hx
-    exact add_ne_zero hw (by linarith [hx.1])
+    refine ContinuousOn.inv₀ (f := fun x : ℝ => (x : ℂ) + w) ?_ ?_
+    · exact (continuous_ofReal.add continuous_const).continuousOn
+    · intro x hx
+      rw [uIcc_of_le (by linarith)] at hx
+      exact add_ne_zero hw (by linarith [hx.1])
   rw [integral_eq_sub_of_hasDerivAt (f := fun y : ℝ => Complex.log ((y : ℂ) + w))
     (fun x hx => by
       rw [uIcc_of_le (by linarith)] at hx
@@ -119,10 +123,14 @@ theorem integral_inv_add_eq {w : ℂ} (hw : 0 < w.re) {m : ℝ} (hm : 0 ≤ m) :
   have hR : IntervalIntegrable (fun x : ℝ =>
       ((x - m : ℝ) : ℂ) ^ 2 / (((m : ℂ) + w) ^ 2 * ((x : ℂ) + w))) volume m (m + 1) := by
     apply ContinuousOn.intervalIntegrable
-    apply ContinuousOn.div (by fun_prop) (by fun_prop)
-    intro x hx
-    rw [uIcc_of_le (by linarith)] at hx
-    exact mul_ne_zero (pow_ne_zero _ hmw) (add_ne_zero hw (by linarith [hx.1]))
+    refine ContinuousOn.div
+      (f := fun x : ℝ => ((x - m : ℝ) : ℂ) ^ 2)
+      (g := fun x : ℝ => ((m : ℂ) + w) ^ 2 * ((x : ℂ) + w)) ?_ ?_ ?_
+    · exact ((continuous_ofReal.comp (continuous_id.sub continuous_const)).pow 2).continuousOn
+    · exact (continuous_const.mul (continuous_ofReal.add continuous_const)).continuousOn
+    · intro x hx
+      rw [uIcc_of_le (by linarith)] at hx
+      exact mul_ne_zero (pow_ne_zero _ hmw) (add_ne_zero hw (by linarith [hx.1]))
   have hmid : ∫ x in m..(m + 1), ((x - m : ℝ) : ℂ) / ((m : ℂ) + w) ^ 2
       = ((1 / 2 : ℝ) : ℂ) * ((((m : ℂ) + w) ^ 2)⁻¹) := by
     have e : (fun x : ℝ => ((x - m : ℝ) : ℂ) / ((m : ℂ) + w) ^ 2)
@@ -152,10 +160,14 @@ theorem norm_eps_le {w : ℂ} (hw : 0 < w.re) (ht : 1 / 2 ≤ |w.im|) {m : ℝ} 
     _ ≤ ∫ x in m..(m + 1), (x - m) ^ 2 / (‖(m : ℂ) + w‖ ^ 2 * |w.im|) := by
         apply intervalIntegral.integral_mono_on (by linarith)
         · refine (ContinuousOn.intervalIntegrable ?_).norm
-          apply ContinuousOn.div (by fun_prop) (by fun_prop)
-          intro x hx
-          rw [uIcc_of_le (by linarith)] at hx
-          exact mul_ne_zero (pow_ne_zero _ hmw) (add_ne_zero hw (by linarith [hx.1]))
+          refine ContinuousOn.div
+            (f := fun x : ℝ => ((x - m : ℝ) : ℂ) ^ 2)
+            (g := fun x : ℝ => ((m : ℂ) + w) ^ 2 * ((x : ℂ) + w)) ?_ ?_ ?_
+          · exact ((continuous_ofReal.comp (continuous_id.sub continuous_const)).pow 2).continuousOn
+          · exact (continuous_const.mul (continuous_ofReal.add continuous_const)).continuousOn
+          · intro x hx
+            rw [uIcc_of_le (by linarith)] at hx
+            exact mul_ne_zero (pow_ne_zero _ hmw) (add_ne_zero hw (by linarith [hx.1]))
         · exact (by fun_prop : Continuous fun x : ℝ => (x - m) ^ 2 / (‖(m : ℂ) + w‖ ^ 2 * |w.im|))
             |>.intervalIntegrable _ _
         · intro x hx

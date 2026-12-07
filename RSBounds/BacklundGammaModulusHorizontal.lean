@@ -37,7 +37,8 @@ theorem hasDerivAt_log_norm_Gamma {a t : ℝ} (ha : 0 < a) :
     HasDerivAt (fun x : ℝ => Real.log ‖Complex.Gamma ((x : ℂ) + t * I)‖)
       (Complex.digamma ((a : ℂ) + t * I)).re a := by
   have hz : 0 < ((a : ℂ) + t * I).re := by simpa using ha
-  have hne := GammaSolution.ne_neg_natCast_of_mem hz
+  have hne := GammaSolution.ne_neg_natCast_of_mem
+    (GammaSolution.mem_rightHalfPlane_iff.mpr hz)
   have hG := (Complex.differentiableAt_Gamma _ hne).hasDerivAt
   have hC := hG.comp (a : ℂ) ((hasDerivAt_id (a : ℂ)).add_const ((t : ℂ) * I))
   have hreal : HasDerivAt (fun x : ℝ => Complex.Gamma ((x : ℂ) + t * I))

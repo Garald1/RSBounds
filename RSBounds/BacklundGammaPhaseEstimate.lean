@@ -18,9 +18,12 @@ theorem arctan_unit_error_bounds {a τ : ℝ} (ha : 0 < a) (hτ : 0 < τ) :
   · intro x hx
     exact hasDerivAt_arctan_quotient_deriv (ha.trans_le hx.1)
   · apply Continuous.intervalIntegrable
-    apply Continuous.div (by fun_prop) (by fun_prop)
-    intro x
-    positivity
+    refine Continuous.div
+      (f := fun x : ℝ => 2 * τ * x) (g := fun x : ℝ => (x ^ 2 + τ ^ 2) ^ 2) ?_ ?_ ?_
+    · fun_prop
+    · fun_prop
+    · intro x
+      exact pow_ne_zero 2 (by nlinarith [sq_nonneg x, sq_nonneg τ])
   · intro x hx
     have hx0 : 0 < x := ha.trans_le hx.1
     positivity

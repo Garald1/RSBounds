@@ -12,6 +12,9 @@ import RSBounds.BacklundCountDefinitions
 import RSBounds.BacklundGammaReflection
 import RSBounds.BacklundPairedPower
 
+-- Mathlib 4.36 elaboration needs a larger heartbeat budget.
+set_option maxHeartbeats 4000000
+
 /-!
 # An actual continuous horizontal zeta phase
 
