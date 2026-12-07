@@ -8,6 +8,14 @@ Branch `port/mathlib-4.36` in `fuck-tecent/RSBounds`, based on upstream
 - Lean: `leanprover/lean4:v4.36.0`
 - Mathlib: `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`
 
+## Scope
+
+The port covers `RSBounds.Moebius003.Complete` and its full import closure
+(the Ramaré/Möbius certificate path used by the b1-b1 dossier). The unrelated
+Helfgott appendix files (`HelfgottAppA/EtaPlusSup`, `HelfgottB6/Expand`) are
+not on this path and are not ported here; building the whole `RSBounds` root
+library would still require those.
+
 ## Verified
 
 In an Adapter-style Lake project with path dependencies on the repo's Mathlib
